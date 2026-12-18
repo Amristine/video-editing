@@ -9,11 +9,11 @@ const TOOLS = [
   { icon: ClipboardList, title: "Video editing projects", text: "Organise your footage, edits and deliverables in one clear workflow.",
     screen: ["Current project", [["Main edit", "4K export"], ["Short-form cut", "3 revisions"], ["Next project", "In queue"]] ] },
   { icon: ChartNoAxesColumnIncreasing, title: "Progress", text: "Track completed edits, delivery dates and project progress.",
-    screen: ["This month", [["Videos edited", "14"], ["Total footage", "48,200 kg"]], "75%"] },
-  { icon: UserRound, title: "Project reviews", text: "Video length, body fat, measurements and photos, with the trend on one chart.",
+    screen: ["This month", [["Videos edited", "14"], ["Total footage", "48 min"]], "75%"] },
+  { icon: UserRound, title: "Project reviews", text: "Review edits, share feedback and keep each project moving.",
     screen: ["Check-in", [["Weight", "12 min"], ["Aspect ratio", "16:9"]], "58%"] },
   { icon: Pill, title: "Post-production", text: "Keep captions, colour and audio tasks organised for every delivery.",
-    screen: ["Editing checklist", [["Colour grade", "Done"], ["Audio mix", "Taken"], ["Captions", "6 days left"]]] },
+    screen: ["Editing checklist", [["Colour grade", "Done"], ["Audio mix", "Done"], ["Captions", "Pending"]]] },
 ];
 
 const Row = ({ a, b }) => (
@@ -36,7 +36,7 @@ const FAQS = [
   ["Can you edit videos for social media?", "Yes. We can prepare vertical edits for Instagram Reels, TikTok and YouTube Shorts."],
   ["Can you edit long-form videos?", "Yes. We can edit YouTube videos, podcasts, interviews and other long-form content."],
   ["How will I receive the final video?", "The finished video is delivered digitally in the agreed format and resolution."],
-  ["How is video editing priced?", "Services depends on video length, footage volume, editing complexity and turnaround time."],
+  ["How is video editing priced?", "Pricing depends on video length, footage volume, editing complexity and turnaround time."],
 ];
 
 const COMPARE = [
@@ -123,8 +123,8 @@ export default function App() {
               <a className="btn" href="#program">Discuss your project →</a>
             </div>
             <div className="hero-devices" aria-label="Video editing project preview">
-              <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="AV FIT workout dashboard displayed on a desktop monitor" />
-              <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="AV FIT workout dashboard on a phone" />
+              <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="FRAME Studio workout dashboard displayed on a desktop monitor" />
+              <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="FRAME Studio workout dashboard on a phone" />
             </div>
           </div>
           <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />Creator-focused editing</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Editing + post-production</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Ready-to-publish videos</span></div>
@@ -190,7 +190,7 @@ export default function App() {
       <footer>
         <div className="w">
           <div className="fg">
-            <div><a className="logo" href="#top">AV FIT</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Thoughtful edits. Stronger stories.</p></div>
+            <div><a className="logo" href="#top">FRAME Studio</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Thoughtful edits. Stronger stories.</p></div>
             <div><h4>EXPLORE</h4><a href="#program">Video editing</a><a href="#how">How it works</a><a href="#faq">FAQs</a></div>
             <div><h4>LEGAL &amp; SUPPORT</h4><a href="/policies/terms-and-conditions">Terms &amp; Conditions</a><a href="/policies/refund-policy">Refund &amp; Cancellation</a><a href="/policies/privacy-policy">Privacy Policy</a><a href="/policies/delivery-policy">Delivery Policy</a><a href="/policies/contact-us">Contact Us</a></div>
           </div>
