@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AV FIT — Your training. Your progress. One hub.",
-  description: "A smarter place to plan workouts, track progress and build a stronger you.",
-  applicationName: "AV FIT",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "AV FIT" },
+  title: "FRAME Studio — Video Editing & Post-Production",
+  description: "Video editing for creators and brands. YouTube videos, short-form content, colour grading, captions and promotional edits.",
+  applicationName: "FRAME Studio",
+  keywords: ["video editing", "video editor", "YouTube editing", "reels editing", "post-production"],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="en" data-theme="dark"><body>{children}</body></html>;
 }
