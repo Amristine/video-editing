@@ -6,14 +6,14 @@ import ProgramCheckout from "./components/ProgramCheckout";
 
 
 const TOOLS = [
-  { icon: ClipboardList, title: "Video editing projects", text: "Organise your footage, edits and deliverables in one clear workflow.",
-    screen: ["Current project", [["Main edit", "4K export"], ["Short-form cut", "3 revisions"], ["Next project", "In queue"]] ] },
-  { icon: ChartNoAxesColumnIncreasing, title: "Progress", text: "Track completed edits, delivery dates and project progress.",
-    screen: ["This month", [["Videos edited", "14"], ["Total footage", "48 min"]], "75%"] },
-  { icon: UserRound, title: "Project reviews", text: "Review edits, share feedback and keep each project moving.",
-    screen: ["Check-in", [["Weight", "12 min"], ["Aspect ratio", "16:9"]], "58%"] },
-  { icon: Pill, title: "Post-production", text: "Keep captions, colour and audio tasks organised for every delivery.",
-    screen: ["Editing checklist", [["Colour grade", "Done"], ["Audio mix", "Done"], ["Captions", "Pending"]]] },
+  { icon: ClipboardList, title: "Course projects", text: "Practise with guided projects and build your editing skills step by step.",
+    screen: ["Current lesson", [["Lesson 01", "Getting started"], ["Practice task", "Hands-on"], ["Next lesson", "Up next"]] ] },
+  { icon: ChartNoAxesColumnIncreasing, title: "Learning progress", text: "Track completed lessons, practice projects and the skills you are building.",
+    screen: ["Your learning", [["Lessons done", "08"], ["Practice time", "3.5 hrs"]], "75%"] },
+  { icon: UserRound, title: "Skill practice", text: "Apply each lesson with practical editing exercises and review your results.",
+    screen: ["Skill check", [["Cutting", "Basics"], ["Timeline", "Editing"]], "58%"] },
+  { icon: Pill, title: "Editing skills", text: "Learn clean cuts, smooth transitions, colour correction, audio and captions.",
+    screen: ["Skills checklist", [["Colour grading", "Done"], ["Audio editing", "Done"], ["Captions", "Next lesson"]]] },
 ];
 
 const Row = ({ a, b }) => (
@@ -32,11 +32,11 @@ const PLANS = [
 ];
 
 const FAQS = [
-  ["What footage should I provide?", "Share your raw footage, project brief, reference links and any logos or brand assets you want included."],
-  ["Can you edit videos for social media?", "Yes. We can prepare vertical edits for Instagram Reels, TikTok and YouTube Shorts."],
-  ["Can you edit long-form videos?", "Yes. We can edit YouTube videos, podcasts, interviews and other long-form content."],
-  ["How will I receive the final video?", "The finished video is delivered digitally in the agreed format and resolution."],
-  ["How is video editing priced?", "Pricing depends on video length, footage volume, editing complexity and turnaround time."],
+  ["Do I need experience to start learning?", "No prior experience is needed. Start with the basics and follow the lessons step by step."],
+  ["What will I learn in the course?", "Learn video editing fundamentals, timelines, cuts, transitions, audio, colour correction and exporting."],
+  ["Will I get practical projects?", "Yes. Lessons include practical exercises so you can apply each skill as you learn."],
+  ["Can I learn at my own pace?", "You can work through the course lessons at a pace that suits your schedule."],
+  ["Will this help me build a portfolio?", "The practice projects can help you build sample edits and demonstrate your progress."],
 ];
 
 const COMPARE = [
@@ -96,7 +96,7 @@ export default function App() {
             ))}
           </nav>
           <div className="nav-actions">
-            <a className="nav-cta" href="#program">Start a project <span aria-hidden="true">↗</span></a>
+            <a className="nav-cta" href="#program">Explore the course <span aria-hidden="true">↗</span></a>
             <button className="ib theme-toggle" aria-label="Toggle theme" onClick={toggleTheme}>
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -117,17 +117,17 @@ export default function App() {
         <div className="w hero">
           <div className="hero-grid">
             <div className="hero-copy">
-              <span className="kick">Video editing and post-production</span>
-              <h1>Your footage.<br />Your story.<br /><em>One great edit.</em></h1>
-              <p className="lead">Turn raw footage into clear, engaging videos with thoughtful cuts, clean audio, captions and polished colour. Everything you need to publish with confidence.</p>
-              <a className="btn" href="#program">Discuss your project →</a>
+              <span className="kick">Learn video editing from the ground up</span>
+              <h1>Learn the skills.<br />Create better videos.<br /><em>Build your future.</em></h1>
+              <p className="lead">Go from beginner to confident editor with structured lessons, hands-on projects and practical skills you can use to create videos for YouTube, social media and beyond.</p>
+              <a className="btn" href="#program">Start learning →</a>
             </div>
             <div className="hero-devices" aria-label="Video editing project preview">
               <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="FRAME Studio workout dashboard displayed on a desktop monitor" />
               <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="FRAME Studio workout dashboard on a phone" />
             </div>
           </div>
-          <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />Creator-focused editing</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Editing + post-production</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Ready-to-publish videos</span></div>
+          <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />Beginner-friendly lessons</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Practical editing skills</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Build your editing portfolio</span></div>
         </div>
         <section id="how">
           <div className="w how">
@@ -138,12 +138,12 @@ export default function App() {
             </div>
             <div>
               <h2>How does it work?</h2>
-              <p style={{ marginTop: 10, color: "var(--navy2)" }}>A simple, collaborative process takes your footage from first cut to final export.</p>
+              <p style={{ marginTop: 10, color: "var(--navy2)" }}>Follow a clear learning path, practise each skill and build confidence with every project.</p>
               <div className="st">
-                { [["01", "SHARE YOUR FOOTAGE", "Send your footage, project brief and reference links."],
-                  ["02", "PLAN THE EDIT", "Agree on the style, deliverables and timeline before editing begins."],
-                  ["03", "REVIEW THE FIRST CUT", "Review the draft and share clear feedback for the agreed revisions."],
-                  ["04", "GET THE FINAL CUT", "Receive your finished video, ready for the platforms you use."]].map(([n, t, p]) => (
+                { [["01", "START WITH THE BASICS", "Understand the editing workspace, tools and timeline."],
+                  ["02", "LEARN CORE EDITING", "Practise cutting clips, arranging sequences and adding transitions."],
+                  ["03", "ADD THE FINISHING TOUCHES", "Learn audio cleanup, colour correction, titles and captions."],
+                  ["04", "CREATE YOUR OWN PROJECT", "Put your skills together and export a polished video of your own."]].map(([n, t, p]) => (
                   <Step key={n} n={n} title={t} text={p} />
                 ))}
               </div>
@@ -152,8 +152,8 @@ export default function App() {
         </section>
         <section id="tools">
           <div className="w c">
-            <h2>Every edit.<br />One clear story.</h2>
-            <p style={{ marginTop: 10, color: "var(--navy2)" }}>The editing services you need to turn raw footage into finished content.</p>
+            <h2>Build skills.<br />One lesson at a time.</h2>
+            <p style={{ marginTop: 10, color: "var(--navy2)" }}>Learn the tools and techniques behind engaging, professional-looking videos.</p>
           </div>
           <div className="w tool">
             <div className="tl" role="tablist" aria-label="Hub tools">
@@ -172,9 +172,9 @@ export default function App() {
             <div className="card ins">
               <span className="ic">⌂</span>
               <div>
-                <span className="kick">Ready for every platform</span>
-                <h2 style={{ margin: "6px 0 8px", fontSize: "1.8rem" }}>Your videos. Ready to publish.</h2>
-                <p style={{ color: "var(--navy2)" }}>Get platform-ready exports for YouTube, Instagram, TikTok and your website.</p>
+                <span className="kick">Skills for every platform</span>
+                <h2 style={{ margin: "6px 0 8px", fontSize: "1.8rem" }}>Create videos with confidence.</h2>
+                <p style={{ color: "var(--navy2)" }}>Learn to edit for YouTube, Instagram, TikTok and other platforms.</p>
               </div>
             </div>
           </div>
@@ -190,7 +190,7 @@ export default function App() {
       <footer>
         <div className="w">
           <div className="fg">
-            <div><a className="logo" href="#top">FRAME Studio</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Thoughtful edits. Stronger stories.</p></div>
+            <div><a className="logo" href="#top">FRAME Studio</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Learn. Practise. Create. Grow.</p></div>
             <div><h4>EXPLORE</h4><a href="#program">Video editing</a><a href="#how">How it works</a><a href="#faq">FAQs</a></div>
             <div><h4>LEGAL &amp; SUPPORT</h4><a href="/policies/terms-and-conditions">Terms &amp; Conditions</a><a href="/policies/refund-policy">Refund &amp; Cancellation</a><a href="/policies/privacy-policy">Privacy Policy</a><a href="/policies/delivery-policy">Delivery Policy</a><a href="/policies/contact-us">Contact Us</a></div>
           </div>
