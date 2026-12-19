@@ -35,7 +35,7 @@ export default function ProgramCheckout() {
         try {
           const response = await fetch("/api/paypal/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: data.orderID }) });
           const result = await response.json();
-          setMessage(response.ok && result.verified ? "Payment verified. Thank you for booking your video editing package!" : (result.error || "PayPal payment verification failed."));
+          setMessage(response.ok && result.verified ? "Payment verified. Your course payment is confirmed. You can now access your lessons." : (result.error || "PayPal payment verification failed."));
         } catch {
           setMessage("PayPal payment could not be verified. Please contact support before trying again.");
         } finally {
@@ -66,11 +66,11 @@ export default function ProgramCheckout() {
         currency: order.currency,
         order_id: order.orderId,
         name: "FRAME Studio",
-        description: "Video Editing Package — Video Editing Service",
+        description: "Video Editing Course",
         handler: async (result: Record<string, string>) => {
           const verify = await fetch("/api/razorpay/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
           const data = await verify.json();
-          setMessage(verify.ok && data.verified ? "Payment verified. Thank you for booking your video editing package!" : (data.error || "Payment verification failed."));
+          setMessage(verify.ok && data.verified ? "Payment verified. Your course payment is confirmed. You can now access your lessons." : (data.error || "Payment verification failed."));
         },
         modal: { ondismiss: () => setMessage("Checkout closed. No payment was confirmed.") },
         theme: { color: "#315fdb" },
@@ -95,11 +95,11 @@ export default function ProgramCheckout() {
         />
       )}
       <div className="w c">
-        <span className="kick">One project. A polished final cut.</span>
-        <h2 style={{ marginTop: 8 }}>Start your <em>video project.</em></h2>
+        <span className="kick">Learn at your pace. Build real editing skills.</span>
+        <h2 style={{ marginTop: 8 }}>Start your <em>video editing journey.</em></h2>
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
-          <h3>Video Editing Package — Video Editing Service</h3>
-          <p>One-time payment. Get started with your video editing project.</p>
+          <h3>Video Editing Course</h3>
+          <p>Get access to structured lessons, practical exercises and skills you can use in real projects.</p>
           <div className="big">₹1</div>
           <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
