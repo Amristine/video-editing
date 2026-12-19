@@ -118,7 +118,7 @@ export default function App() {
           <div className="hero-grid">
             <div className="hero-copy">
               <span className="kick">Learn video editing from the ground up</span>
-              <h1>Learn the skills.<br />Create better videos.<br /><em>Build your future.</em></h1>
+              <h1>Your footage.<br />Your story.<br /><em>One great edit.</em></h1>
               <p className="lead">Go from beginner to confident editor with structured lessons, hands-on projects and practical skills you can use to create videos for YouTube, social media and beyond.</p>
               <a className="btn" href="#program">Start learning →</a>
             </div>
