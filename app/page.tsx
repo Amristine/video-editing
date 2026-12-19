@@ -122,10 +122,7 @@ export default function App() {
               <p className="lead">Go from beginner to confident editor with structured lessons, hands-on projects and practical skills you can use to create videos for YouTube, social media and beyond.</p>
               <a className="btn" href="#program">Start learning →</a>
             </div>
-            <div className="hero-devices" aria-label="Video editing project preview">
-              <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="FRAME Studio workout dashboard displayed on a desktop monitor" />
-              <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="FRAME Studio workout dashboard on a phone" />
-            </div>
+
           </div>
           <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />Beginner-friendly lessons</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Practical editing skills</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Build your editing portfolio</span></div>
         </div>
