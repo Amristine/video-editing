@@ -1,12 +1,11 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 declare global {
   interface Window {
     Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-
   }
 }
 
@@ -57,18 +56,16 @@ export default function ProgramCheckout() {
           <p>Get access to structured lessons, practical exercises and skills you can use in real projects.</p>
           <div className="big">₹1</div>
           <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 12 }}>
             <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
               <span>Razorpay</span>
             </button>
-
           </div>
           {method === "razorpay" && (
             <button className="btn" type="button" disabled={busy} onClick={startRazorpay} style={{ width: "100%", marginTop: 14 }}>
               {busy ? "Please wait…" : "Continue with Razorpay"}
             </button>
           )}
-
           {message && <p role="status" aria-live="polite" style={{ marginTop: 12 }}>{message}</p>}
         </div>
       </div>
