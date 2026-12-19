@@ -6,51 +6,14 @@ import { useEffect, useState } from "react";
 declare global {
   interface Window {
     Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-    paypal?: { Buttons: (options: Record<string, unknown>) => { render: (selector: string) => Promise<void> } };
+
   }
 }
 
 export default function ProgramCheckout() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [method, setMethod] = useState<"razorpay" | "paypal" | null>(null);
-  const [paypalReady, setPaypalReady] = useState(false);
-  const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
-
-  useEffect(() => {
-    if (method !== "paypal" || !paypalReady || !window.paypal) return;
-    const container = document.getElementById("paypal-button-container");
-    if (!container || container.dataset.ready === "true") return;
-    container.dataset.ready = "true";
-    window.paypal.Buttons({
-      createOrder: async () => {
-        const response = await fetch("/api/paypal/order", { method: "POST" });
-        const data = await response.json();
-        if (!response.ok || !data.orderId) throw new Error(data.error || "Could not create PayPal order.");
-        return data.orderId;
-      },
-      onApprove: async (data: { orderID: string }) => {
-        setBusy(true);
-        setMessage("");
-        try {
-          const response = await fetch("/api/paypal/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: data.orderID }) });
-          const result = await response.json();
-          setMessage(response.ok && result.verified ? "Payment verified. Your course payment is confirmed. You can now access your lessons." : (result.error || "PayPal payment verification failed."));
-        } catch {
-          setMessage("PayPal payment could not be verified. Please contact support before trying again.");
-        } finally {
-          setBusy(false);
-        }
-      },
-      onError: () => {
-        setMessage("PayPal checkout could not be loaded. Check your PayPal Sandbox credentials and try again.");
-        container.dataset.ready = "false";
-      },
-    }).render("#paypal-button-container").catch(() => {
-      setMessage("PayPal buttons could not be displayed. Check your PayPal Client ID and environment.");
-      container.dataset.ready = "false";
-    });
-  }, [method, paypalReady]);
+  const [method, setMethod] = useState<"razorpay" | null>(null);
 
   async function startRazorpay() {
     setBusy(true);
@@ -86,14 +49,6 @@ export default function ProgramCheckout() {
   return (
     <section id="program">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-      {paypalClientId && (
-        <Script
-          src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`}
-          strategy="afterInteractive"
-          onLoad={() => setPaypalReady(true)}
-          onError={() => setMessage("PayPal SDK failed to load. Check that NEXT_PUBLIC_PAYPAL_CLIENT_ID is your Sandbox Client ID.")}
-        />
-      )}
       <div className="w c">
         <span className="kick">Learn at your pace. Build real editing skills.</span>
         <h2 style={{ marginTop: 8 }}>Start your <em>video editing journey.</em></h2>
@@ -106,26 +61,14 @@ export default function ProgramCheckout() {
             <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
               <span>Razorpay</span>
             </button>
-            <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
-              <span>PayPal</span>
-            </button>
+
           </div>
           {method === "razorpay" && (
             <button className="btn" type="button" disabled={busy} onClick={startRazorpay} style={{ width: "100%", marginTop: 14 }}>
               {busy ? "Please wait…" : "Continue with Razorpay"}
             </button>
           )}
-          {method === "paypal" && (
-            <div style={{ marginTop: 14 }}>
-              {!paypalClientId ? (
-                <p role="alert">PayPal is unavailable: NEXT_PUBLIC_PAYPAL_CLIENT_ID is not configured in Vercel.</p>
-              ) : !paypalReady ? (
-                <p>Loading PayPal…</p>
-              ) : (
-                <div id="paypal-button-container" />
-              )}
-            </div>
-          )}
+
           {message && <p role="status" aria-live="polite" style={{ marginTop: 12 }}>{message}</p>}
         </div>
       </div>
