@@ -132,9 +132,7 @@ export default function App() {
         <section id="how">
           <div className="w how">
             <div className="fig">
-              <img className="how-standing how-standing-frame frame-one" src="/images/White-Haired%20Anime%20Muscle%20Pose.png" alt="Anime character muscle pose" />
-              <img className="how-standing how-standing-frame frame-two" src="/images/anime_dumbbell_character_transparent.png" alt="Anime character holding dumbbells" />
-              <img className="how-pushup" src="/images/anime_pushup_background_removed.gif" alt="Anime character doing push-ups" />
+              <img className="how-workspace-image" src="/images/3D%20Video%20Editor%20Workspace%20Cutout.png" alt="3D video editor working at a video editing workstation" />
             </div>
             <div>
               <h2>How does it work?</h2>
