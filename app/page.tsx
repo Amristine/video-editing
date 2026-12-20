@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 import { useEffect, useState } from "react";
-import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, Menu as MenuIcon, X, Sun, Moon, Utensils, Zap } from "lucide-react";
+import { GraduationCap, Scissors, FolderOpen, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, Menu as MenuIcon, X, Sun, Moon } from "lucide-react";
 import ProgramCheckout from "./components/ProgramCheckout";
 
 
@@ -127,7 +127,7 @@ export default function App() {
               <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="FRAME Studio workout dashboard on a phone" />
             </div>
           </div>
-          <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />Beginner-friendly lessons</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Practical editing skills</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Build your editing portfolio</span></div>
+          <div className="chk"><span><GraduationCap size={18} strokeWidth={2.2} aria-hidden="true" />Beginner-friendly lessons</span><span><Scissors size={18} strokeWidth={2.2} aria-hidden="true" />Practical editing skills</span><span><FolderOpen size={18} strokeWidth={2.2} aria-hidden="true" />Build your editing portfolio</span></div>
         </div>
         <section id="how">
           <div className="w how">
