@@ -156,6 +156,12 @@ button,a{overflow-wrap:anywhere}
   .hero-phone{width:35%}
 }
 
+@media(max-width:520px){
+  .hero .chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;align-items:center;column-gap:10px;row-gap:14px}
+  .hero .chk span{justify-content:center;gap:6px;font-size:clamp(.68rem,2.7vw,.82rem);line-height:1.25;text-align:left}
+  .hero .chk span:last-child{grid-column:1/-1;justify-self:center}
+}
+ 
 /* Hero benefit items with clear feature icons. */
 .hero .chk span{display:inline-flex;align-items:center;gap:9px}
 .hero .chk span::before{content:none}
